@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anastasiya145.github.io/react_recipes-app/sitemap.xml

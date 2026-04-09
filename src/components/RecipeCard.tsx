@@ -1,11 +1,11 @@
-import { Heart, MapPin, Tags } from 'lucide-react'
-import type { MealSummary } from '../types/meal'
+import { Heart, MapPin, Tags } from "lucide-react";
+import type { MealSummary } from "../types/meal";
 
 interface RecipeCardProps {
-  isFavorite: boolean
-  meal: MealSummary
-  onOpen: (mealId: string) => void
-  onToggleFavorite: (mealId: string) => void
+  isFavorite: boolean;
+  meal: MealSummary;
+  onOpen: (mealId: string) => void;
+  onToggleFavorite: (mealId: string) => void;
 }
 
 function RecipeCard({
@@ -28,8 +28,12 @@ function RecipeCard({
           src={meal.strMealThumb}
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-4 pb-4 pt-10 text-white">
-          <p className="text-xs uppercase tracking-[0.24em] text-white/70">Открыть рецепт</p>
-          <h3 className="mt-2 font-display text-2xl leading-tight">{meal.strMeal}</h3>
+          <p className="text-xs uppercase tracking-[0.24em] text-white/70">
+            Open recipe
+          </p>
+          <h3 className="mt-2 font-display text-2xl leading-tight">
+            {meal.strMeal}
+          </h3>
         </div>
       </button>
 
@@ -51,7 +55,7 @@ function RecipeCard({
 
         <p className="mt-4 line-clamp-3 text-sm leading-6 text-[var(--ink-600)]">
           {meal.strInstructions ||
-            'Подборка блюда из открытого каталога. Открой карточку, чтобы посмотреть ингредиенты и способ приготовления.'}
+            "A featured meal from the public recipe catalog. Open the card to see ingredients and cooking instructions."}
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-3">
@@ -60,24 +64,26 @@ function RecipeCard({
             onClick={() => onOpen(meal.idMeal)}
             type="button"
           >
-            Смотреть
+            View
           </button>
           <button
-            aria-label={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+            aria-label={
+              isFavorite ? "Remove from favorites" : "Add to favorites"
+            }
             className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition ${
               isFavorite
-                ? 'border-transparent bg-[var(--accent-500)] text-white'
-                : 'border-[var(--sand-300)] bg-white text-[var(--ink-700)] hover:border-[var(--accent-200)] hover:text-[var(--accent-500)]'
+                ? "border-transparent bg-[var(--accent-500)] text-white"
+                : "border-[var(--sand-300)] bg-white text-[var(--ink-700)] hover:border-[var(--accent-200)] hover:text-[var(--accent-500)]"
             }`}
             onClick={() => onToggleFavorite(meal.idMeal)}
             type="button"
           >
-            <Heart className={`h-5 w-5 ${isFavorite ? 'fill-current' : ''}`} />
+            <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} />
           </button>
         </div>
       </div>
     </article>
-  )
+  );
 }
 
-export default RecipeCard
+export default RecipeCard;

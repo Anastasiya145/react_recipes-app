@@ -1,13 +1,18 @@
-import { Search, Sparkles, WandSparkles } from 'lucide-react'
-import { useDeferredValue, useEffect, useState } from 'react'
-import RecipeCard from '../components/RecipeCard'
-import { getCategories, getMealsByCategory, getRandomMeal, searchMeals } from '../services/mealDb'
-import type { MealCategory, MealDetail, MealSummary } from '../types/meal'
+import { Search, Sparkles, WandSparkles } from "lucide-react";
+import { useDeferredValue, useEffect, useState } from "react";
+import RecipeCard from "../components/RecipeCard";
+import {
+  getCategories,
+  getMealsByCategory,
+  getRandomMeal,
+  searchMeals,
+} from "../services/mealDb";
+import type { MealCategory, MealDetail, MealSummary } from "../types/meal";
 
 interface HomePageProps {
-  favoriteIds: string[]
-  onOpenRecipe: (mealId: string) => void
-  onToggleFavorite: (mealId: string) => void
+  favoriteIds: string[];
+  onOpenRecipe: (mealId: string) => void;
+  onToggleFavorite: (mealId: string) => void;
 }
 
 function HomePage({
@@ -15,120 +20,128 @@ function HomePage({
   onOpenRecipe,
   onToggleFavorite,
 }: HomePageProps) {
-  const [categories, setCategories] = useState<MealCategory[]>([])
-  const [activeCategory, setActiveCategory] = useState('Seafood')
-  const [query, setQuery] = useState('')
-  const deferredQuery = useDeferredValue(query.trim())
-  const [meals, setMeals] = useState<MealSummary[]>([])
-  const [spotlight, setSpotlight] = useState<MealDetail | null>(null)
-  const [isSpotlightLoading, setIsSpotlightLoading] = useState(true)
-  const [isMealsLoading, setIsMealsLoading] = useState(true)
-  const [pageError, setPageError] = useState<string | null>(null)
+  const [categories, setCategories] = useState<MealCategory[]>([]);
+  const [activeCategory, setActiveCategory] = useState("Seafood");
+  const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query.trim());
+  const [meals, setMeals] = useState<MealSummary[]>([]);
+  const [spotlight, setSpotlight] = useState<MealDetail | null>(null);
+  const [isSpotlightLoading, setIsSpotlightLoading] = useState(true);
+  const [isMealsLoading, setIsMealsLoading] = useState(true);
+  const [pageError, setPageError] = useState<string | null>(null);
 
   useEffect(() => {
-    const controller = new AbortController()
+    const controller = new AbortController();
 
     const loadCategories = async () => {
       try {
-        const nextCategories = await getCategories(controller.signal)
-        setCategories(nextCategories)
+        const nextCategories = await getCategories(controller.signal);
+        setCategories(nextCategories);
 
-        if (!nextCategories.some((item) => item.strCategory === activeCategory)) {
-          setActiveCategory(nextCategories[0]?.strCategory || 'Seafood')
+        if (
+          !nextCategories.some((item) => item.strCategory === activeCategory)
+        ) {
+          setActiveCategory(nextCategories[0]?.strCategory || "Seafood");
         }
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          setPageError(
-            error instanceof Error ? error.message : 'Не удалось загрузить категории.',
-          )
-        }
-      }
-    }
-
-    void loadCategories()
-
-    return () => controller.abort()
-  }, [activeCategory])
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    const loadSpotlight = async () => {
-      setIsSpotlightLoading(true)
-
-      try {
-        const randomMeal = await getRandomMeal(controller.signal)
-        setSpotlight(randomMeal)
       } catch (error) {
         if (!controller.signal.aborted) {
           setPageError(
             error instanceof Error
               ? error.message
-              : 'Не удалось загрузить случайный рецепт.',
-          )
+              : "Failed to load categories.",
+          );
+        }
+      }
+    };
+
+    void loadCategories();
+
+    return () => controller.abort();
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadSpotlight = async () => {
+      setIsSpotlightLoading(true);
+
+      try {
+        const randomMeal = await getRandomMeal(controller.signal);
+        setSpotlight(randomMeal);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setPageError(
+            error instanceof Error
+              ? error.message
+              : "Failed to load a random recipe.",
+          );
         }
       } finally {
         if (!controller.signal.aborted) {
-          setIsSpotlightLoading(false)
+          setIsSpotlightLoading(false);
         }
       }
-    }
+    };
 
-    void loadSpotlight()
+    void loadSpotlight();
 
-    return () => controller.abort()
-  }, [])
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
-    const controller = new AbortController()
+    const controller = new AbortController();
     const timeoutId = window.setTimeout(() => {
       const loadMeals = async () => {
-        setIsMealsLoading(true)
-        setPageError(null)
+        setIsMealsLoading(true);
+        setPageError(null);
 
         try {
           const nextMeals = deferredQuery
             ? await searchMeals(deferredQuery, controller.signal)
-            : await getMealsByCategory(activeCategory, controller.signal)
+            : await getMealsByCategory(activeCategory, controller.signal);
 
-          setMeals(nextMeals)
+          setMeals(nextMeals);
         } catch (error) {
           if (!controller.signal.aborted) {
             setPageError(
-              error instanceof Error ? error.message : 'Не удалось загрузить рецепты.',
-            )
+              error instanceof Error
+                ? error.message
+                : "Failed to load recipes.",
+            );
           }
         } finally {
           if (!controller.signal.aborted) {
-            setIsMealsLoading(false)
+            setIsMealsLoading(false);
           }
         }
-      }
+      };
 
-      void loadMeals()
-    }, 250)
+      void loadMeals();
+    }, 250);
 
     return () => {
-      controller.abort()
-      window.clearTimeout(timeoutId)
-    }
-  }, [activeCategory, deferredQuery])
+      controller.abort();
+      window.clearTimeout(timeoutId);
+    };
+  }, [activeCategory, deferredQuery]);
 
   const refreshSpotlight = async () => {
-    setIsSpotlightLoading(true)
-    setPageError(null)
+    setIsSpotlightLoading(true);
+    setPageError(null);
 
     try {
-      const randomMeal = await getRandomMeal()
-      setSpotlight(randomMeal)
+      const randomMeal = await getRandomMeal();
+      setSpotlight(randomMeal);
     } catch (error) {
       setPageError(
-        error instanceof Error ? error.message : 'Не удалось обновить случайный рецепт.',
-      )
+        error instanceof Error
+          ? error.message
+          : "Failed to refresh the random recipe.",
+      );
     } finally {
-      setIsSpotlightLoading(false)
+      setIsSpotlightLoading(false);
     }
-  }
+  };
 
   return (
     <div className="space-y-6">
@@ -140,12 +153,13 @@ function HomePage({
           </div>
 
           <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[0.95] tracking-[-0.045em] text-[var(--ink-950)] sm:text-6xl">
-            Подбери рецепт под настроение, сезон и вкусы гостей.
+            Find the right recipe for the mood, the season, and the table.
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--ink-700)] sm:text-base">
-            Ищи блюда по названию, переключай категории и собирай любимые рецепты
-            в отдельную подборку. Всё без бэкенда, только React и публичный API.
+            Search meals by name, switch categories, and collect your favorite
+            recipes in one personal shortlist. No backend, just React and a
+            public API.
           </p>
 
           <div className="mt-8 grid gap-3 md:grid-cols-[1fr_auto]">
@@ -154,7 +168,7 @@ function HomePage({
               <input
                 className="w-full rounded-[1.3rem] border border-white/70 bg-white/85 py-4 pl-12 pr-4 text-sm text-[var(--ink-900)] shadow-lg shadow-[var(--shadow-color)] outline-none ring-0 placeholder:text-[var(--ink-400)] focus:border-[var(--accent-300)]"
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Например, pasta, chicken, salmon..."
+                placeholder="For example, pasta, chicken, salmon..."
                 type="search"
                 value={query}
               />
@@ -165,29 +179,29 @@ function HomePage({
               type="button"
             >
               <WandSparkles className="h-4 w-4" />
-              Случайный рецепт
+              Random recipe
             </button>
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             <div className="stat-card">
-              <p className="stat-value">{categories.length || '...'}</p>
-              <p className="stat-label">категорий</p>
+              <p className="stat-value">{categories.length || "..."}</p>
+              <p className="stat-label">categories</p>
             </div>
             <div className="stat-card">
               <p className="stat-value">{meals.length}</p>
-              <p className="stat-label">карточек в выдаче</p>
+              <p className="stat-label">meals shown</p>
             </div>
             <div className="stat-card">
               <p className="stat-value">{favoriteIds.length}</p>
-              <p className="stat-label">в избранном</p>
+              <p className="stat-label">saved</p>
             </div>
           </div>
         </div>
 
         <aside className="glass-panel relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--ink-500)]">
-            Сегодня в фокусе
+            In the spotlight
           </p>
 
           {isSpotlightLoading ? (
@@ -230,7 +244,7 @@ function HomePage({
                 onClick={() => onOpenRecipe(spotlight.idMeal)}
                 type="button"
               >
-                Смотреть рецепт
+                View recipe
               </button>
             </>
           ) : null}
@@ -241,15 +255,18 @@ function HomePage({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--ink-500)]">
-              Категории
+              Categories
             </p>
             <h3 className="mt-2 font-display text-3xl text-[var(--ink-950)]">
-              {deferredQuery ? `Результаты по запросу “${deferredQuery}”` : activeCategory}
+              {deferredQuery
+                ? `Results for "${deferredQuery}"`
+                : activeCategory}
             </h3>
           </div>
           <p className="max-w-xl text-sm leading-6 text-[var(--ink-600)]">
-            Переключай направление кухни или вводи свой запрос. При активном поиске
-            категория используется как отправная точка, но выдача идёт по названию.
+            Switch between cuisines or type your own query. When search is
+            active, the category works as a starting point, but results are
+            matched by meal name.
           </p>
         </div>
 
@@ -257,7 +274,9 @@ function HomePage({
           {categories.map((category) => (
             <button
               className={`category-chip ${
-                activeCategory === category.strCategory ? 'category-chip-active' : ''
+                activeCategory === category.strCategory
+                  ? "category-chip-active"
+                  : ""
               }`}
               key={category.idCategory}
               onClick={() => setActiveCategory(category.strCategory)}
@@ -287,10 +306,12 @@ function HomePage({
 
         {!isMealsLoading && meals.length === 0 ? (
           <div className="mt-6 rounded-[1.75rem] border border-dashed border-[var(--sand-300)] bg-[var(--sand-100)] px-5 py-12 text-center">
-            <p className="font-display text-3xl text-[var(--ink-900)]">Ничего не найдено</p>
+            <p className="font-display text-3xl text-[var(--ink-900)]">
+              Nothing found
+            </p>
             <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[var(--ink-600)]">
-              Попробуй другой запрос или вернись к категориям. Например: `beef`,
-              `salad`, `cake`.
+              Try a different query or go back to browsing categories. For
+              example: `beef`, `salad`, `cake`.
             </p>
           </div>
         ) : null}
@@ -310,7 +331,7 @@ function HomePage({
         ) : null}
       </section>
     </div>
-  )
+  );
 }
 
-export default HomePage
+export default HomePage;

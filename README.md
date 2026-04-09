@@ -1,17 +1,23 @@
 # Harvest Table
 
-Портфолио-проект рецептного сайта на React, TailwindCSS и Sass. Приложение работает без собственного бэкенда и использует открытое API TheMealDB.
+A recipe portfolio project built with React, TailwindCSS, and Sass, backed by a custom Node.js API and PostgreSQL database.
 
-## Что внутри
+## Architecture
 
-- Поиск рецептов по названию.
-- Фильтрация по категориям.
-- Случайный рецепт в hero-блоке.
-- Детальная карточка блюда с ингредиентами и инструкцией.
-- Избранное в localStorage.
-- Адаптивный интерфейс для desktop и mobile.
+- `src/` contains the React frontend.
+- `server/` contains the Node.js API, SQL-backed repository layer, and PostgreSQL seed logic.
+- `docker-compose.yml` starts a local PostgreSQL instance for development.
 
-## Стек
+## Features
+
+- Search recipes by name.
+- Filter meals by category.
+- Show a random recipe in the hero section.
+- Open a detailed meal view with ingredients and instructions.
+- Save favorites in localStorage.
+- Responsive interface for desktop and mobile.
+
+## Stack
 
 - React 19
 - TypeScript
@@ -20,27 +26,39 @@
 - Sass
 - React Router
 
-## Запуск
+## Run locally
 
 ```bash
 npm install
-npm run dev
+npm --prefix server install
+copy server/.env.example server/.env
+docker compose up -d
+npm --prefix server run db:setup
+npm --prefix server run db:seed
+npm run dev:full
 ```
 
-## Сборка
+## Build
 
 ```bash
 npm run build
+npm run build:server
 ```
 
-## Публичный API
+## Public API
 
-- Документация: https://www.themealdb.com/api.php
-- Базовый URL: https://www.themealdb.com/api/json/v1/1/
+- Frontend requests `/api` through Vite proxy in development.
+- Backend routes:
+  - `GET /api/health`
+  - `GET /api/categories`
+  - `GET /api/meals?category=Seafood`
+  - `GET /api/meals?search=salmon`
+  - `GET /api/meals/random`
+  - `GET /api/meals/:mealId`
 
 ## GitHub
 
-Локальный git-репозиторий можно инициализировать так:
+You can initialize a local git repository like this:
 
 ```bash
 git init
@@ -48,7 +66,7 @@ git add .
 git commit -m "Initial recipe portfolio app"
 ```
 
-Для публикации на GitHub после создания пустого репозитория:
+To publish it on GitHub after creating an empty repository:
 
 ```bash
 git remote add origin <YOUR_GITHUB_REPO_URL>

@@ -1,14 +1,14 @@
-import { Heart } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import RecipeCard from '../components/RecipeCard'
-import { getMealById } from '../services/mealDb'
-import type { MealSummary } from '../types/meal'
+import { Heart } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import RecipeCard from "../components/RecipeCard";
+import { getMealById } from "../services/mealDb";
+import type { MealSummary } from "../types/meal";
 
 interface FavoritesPageProps {
-  favoriteIds: string[]
-  onOpenRecipe: (mealId: string) => void
-  onToggleFavorite: (mealId: string) => void
+  favoriteIds: string[];
+  onOpenRecipe: (mealId: string) => void;
+  onToggleFavorite: (mealId: string) => void;
 }
 
 function FavoritesPage({
@@ -16,54 +16,54 @@ function FavoritesPage({
   onOpenRecipe,
   onToggleFavorite,
 }: FavoritesPageProps) {
-  const [meals, setMeals] = useState<MealSummary[]>([])
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [meals, setMeals] = useState<MealSummary[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (favoriteIds.length === 0) {
-      setMeals([])
-      setError(null)
-      return
+      setMeals([]);
+      setError(null);
+      return;
     }
 
-    const controller = new AbortController()
+    const controller = new AbortController();
 
     const loadFavorites = async () => {
-      setIsLoading(true)
-      setError(null)
+      setIsLoading(true);
+      setError(null);
 
       try {
         const favoriteMeals = await Promise.all(
           favoriteIds.map((mealId) => getMealById(mealId, controller.signal)),
-        )
+        );
 
         if (!controller.signal.aborted) {
           setMeals(
             favoriteMeals.filter(
               (item): item is NonNullable<typeof item> => item !== null,
             ),
-          )
+          );
         }
       } catch (fetchError) {
         if (!controller.signal.aborted) {
           setError(
             fetchError instanceof Error
               ? fetchError.message
-              : 'Не удалось загрузить избранные рецепты.',
-          )
+              : "Failed to load favorite recipes.",
+          );
         }
       } finally {
         if (!controller.signal.aborted) {
-          setIsLoading(false)
+          setIsLoading(false);
         }
       }
-    }
+    };
 
-    void loadFavorites()
+    void loadFavorites();
 
-    return () => controller.abort()
-  }, [favoriteIds])
+    return () => controller.abort();
+  }, [favoriteIds]);
 
   if (favoriteIds.length === 0) {
     return (
@@ -73,21 +73,22 @@ function FavoritesPage({
             <Heart className="h-8 w-8" />
           </div>
           <h2 className="mt-6 font-display text-4xl text-[var(--ink-950)]">
-            Список пока пуст
+            Nothing saved yet
           </h2>
           <p className="mt-4 text-sm leading-7 text-[var(--ink-600)] sm:text-base">
-            Добавь несколько рецептов из общего каталога, и здесь появится твоя личная
-            коллекция идей для ужина, позднего завтрака или праздничного стола.
+            Add a few recipes from the main catalog and this page will become
+            your personal collection of ideas for dinner, brunch, or a festive
+            table.
           </p>
           <Link
             className="mt-8 inline-flex items-center rounded-full bg-[var(--ink-950)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--ink-800)]"
             to="/"
           >
-            Вернуться к каталогу
+            Back to catalog
           </Link>
         </div>
       </section>
-    )
+    );
   }
 
   return (
@@ -98,12 +99,12 @@ function FavoritesPage({
             Saved recipes
           </p>
           <h2 className="mt-2 font-display text-4xl text-[var(--ink-950)]">
-            Избранное
+            Favorites
           </h2>
         </div>
         <p className="max-w-2xl text-sm leading-6 text-[var(--ink-600)]">
-          Здесь собраны блюда, которые ты отметил. Коллекция хранится в localStorage,
-          поэтому не исчезнет после перезагрузки страницы.
+          All meals you marked are collected here. The list is stored in
+          localStorage, so it stays available after the page reloads.
         </p>
       </div>
 
@@ -138,7 +139,7 @@ function FavoritesPage({
         </div>
       ) : null}
     </section>
-  )
+  );
 }
 
-export default FavoritesPage
+export default FavoritesPage;

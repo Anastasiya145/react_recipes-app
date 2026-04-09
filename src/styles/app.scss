@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
   --page-bg: #f6efe4;
@@ -27,10 +27,18 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  font-family: 'Manrope', sans-serif;
+  font-family: "Manrope", sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(255, 224, 179, 0.82), transparent 33%),
-    radial-gradient(circle at top right, rgba(255, 188, 126, 0.38), transparent 32%),
+    radial-gradient(
+      circle at top left,
+      rgba(255, 224, 179, 0.82),
+      transparent 33%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(255, 188, 126, 0.38),
+      transparent 32%
+    ),
     linear-gradient(180deg, #fbf5eb 0%, #f4ead8 48%, #efe2cc 100%);
   color: var(--ink-900);
   -webkit-font-smoothing: antialiased;
@@ -52,7 +60,11 @@ input {
 }
 
 .glass-panel {
-  background: linear-gradient(180deg, rgba(255, 252, 248, 0.9), rgba(255, 248, 239, 0.82));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 248, 0.9),
+    rgba(255, 248, 239, 0.82)
+  );
   border: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow: 0 20px 45px var(--shadow-color);
   backdrop-filter: blur(16px);
@@ -61,8 +73,16 @@ input {
 .hero-panel {
   position: relative;
   background:
-    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.9), transparent 22%),
-    radial-gradient(circle at 78% 18%, rgba(255, 198, 133, 0.38), transparent 26%),
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 255, 255, 0.9),
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 78% 18%,
+      rgba(255, 198, 133, 0.38),
+      transparent 26%
+    ),
     linear-gradient(135deg, rgba(255, 247, 236, 0.92), rgba(251, 229, 197, 0.9));
   border: 1px solid rgba(255, 255, 255, 0.68);
   box-shadow: 0 24px 48px var(--shadow-color);
@@ -75,7 +95,7 @@ input {
     width: 14rem;
     border-radius: 9999px;
     background: rgba(255, 182, 95, 0.17);
-    content: '';
+    content: "";
     filter: blur(4px);
   }
 }
@@ -107,6 +127,10 @@ input {
 .nav-pill-active {
   background: var(--ink-950);
   color: #fff;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 .stat-card {
@@ -118,7 +142,7 @@ input {
 
 .stat-value {
   margin: 0;
-  font-family: 'Fraunces', serif;
+  font-family: "Fraunces", serif;
   font-size: 2rem;
   font-weight: 600;
   line-height: 1;
@@ -159,6 +183,10 @@ input {
   border-color: transparent;
   background: var(--accent-500);
   color: #fff;
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 .recipe-card {
@@ -168,8 +196,12 @@ input {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 36%);
-    content: '';
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1),
+      transparent 36%
+    );
+    content: "";
     pointer-events: none;
   }
 }
