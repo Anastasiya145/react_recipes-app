@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --page-bg: #f6efe4;
+  --panel: rgba(255, 251, 246, 0.88);
+  --ink-950: #1f1a17;
+  --ink-900: #2d2722;
+  --ink-800: #433b33;
+  --ink-700: #60574d;
+  --ink-600: #786d61;
+  --ink-500: #988c7f;
+  --sand-100: #fffaf3;
+  --sand-200: #f4e5ce;
+  --sand-300: #dfc9ac;
+  --accent-100: #ffd8a8;
+  --accent-200: #ffc46f;
+  --accent-300: #f2ab48;
+  --accent-500: #db7b2d;
+  --accent-600: #be6821;
+  --shadow-color: rgba(79, 52, 16, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Manrope', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 224, 179, 0.82), transparent 33%),
+    radial-gradient(circle at top right, rgba(255, 188, 126, 0.38), transparent 32%),
+    linear-gradient(180deg, #fbf5eb 0%, #f4ead8 48%, #efe2cc 100%);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 252, 248, 0.9), rgba(255, 248, 239, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 45px var(--shadow-color);
+  backdrop-filter: blur(16px);
+}
+
+.hero-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.9), transparent 22%),
+    radial-gradient(circle at 78% 18%, rgba(255, 198, 133, 0.38), transparent 26%),
+    linear-gradient(135deg, rgba(255, 247, 236, 0.92), rgba(251, 229, 197, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 24px 48px var(--shadow-color);
+
+  &::after {
+    position: absolute;
+    right: -5rem;
+    top: -5rem;
+    height: 14rem;
+    width: 14rem;
+    border-radius: 9999px;
+    background: rgba(255, 182, 95, 0.17);
+    content: '';
+    filter: blur(4px);
+  }
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    color: var(--ink-950);
+    box-shadow: 0 12px 26px var(--shadow-color);
+  }
+}
+
+.nav-pill-active {
+  background: var(--ink-950);
+  color: #fff;
+}
+
+.stat-card {
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.68);
+  padding: 1rem 1.1rem;
+  box-shadow: 0 14px 30px var(--shadow-color);
+}
+
+.stat-value {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-950);
+}
+
+.stat-label {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-500);
+}
+
+.category-chip {
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.8rem 1.15rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: rgba(242, 171, 72, 0.4);
+    color: var(--ink-950);
+  }
+}
+
+.category-chip-active {
+  border-color: transparent;
+  background: var(--accent-500);
+  color: #fff;
+}
+
+.recipe-card {
+  position: relative;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 36%);
+    content: '';
+    pointer-events: none;
+  }
+}
+
+.modal-panel {
+  max-height: min(92vh, 70rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+  .hero-panel {
+    &::after {
+      right: -4rem;
+      top: -4rem;
+      height: 10rem;
+      width: 10rem;
+    }
+  }
+
+  .modal-panel {
+    max-height: 95vh;
+  }
+}
